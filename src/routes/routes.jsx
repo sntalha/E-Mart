@@ -2,6 +2,8 @@ import { createBrowserRouter } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import NotFound from "../pages/NotFound";
 import { Loader } from "../components/Loader";
+import { About } from "../pages/About";
+import { Contact } from "../pages/Contact";
 
 const Home = lazy(() => import("../pages/home"));
 const Login = lazy(() => import("../pages/Login"));
@@ -17,7 +19,7 @@ export const publicRoutes = createBrowserRouter([
     },
     {
         path: '/login',
-        element: <Suspense fallback={<Loader />}><Login /></Suspense>   
+        element: <Suspense fallback={<Loader />}><Login /></Suspense>
     },
     {
         path: '/signup',
@@ -34,6 +36,14 @@ export const publicRoutes = createBrowserRouter([
     {
         path: '*',
         element: <Suspense fallback={<Loader />}><NotFound /></Suspense>
+    },
+    {
+        path: '/about',
+        element: <Suspense fallback={<Loader />}><About /></Suspense>
+    },
+    {
+        path: '/contact',
+        element: <Suspense fallback={<Loader />}><Contact /></Suspense>
     }
 ]);
 
@@ -54,8 +64,16 @@ export const privateRoutes = createBrowserRouter([
         path: '/checkout',
         element: <Suspense fallback={<Loader />}><Checkout /></Suspense>
     },
-        {
+    {
         path: '*',
         element: <Suspense fallback={<Loader />}><NotFound /></Suspense>
+    },
+    {
+        path: '/about',
+        element: <Suspense fallback={<Loader />}><About /></Suspense>
+    },
+    {
+        path: '/contact',
+        element: <Suspense fallback={<Loader />}><Contact /></Suspense>
     }
 ]);

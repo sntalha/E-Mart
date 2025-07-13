@@ -1,0 +1,31 @@
+@import '../../theme.scss';
+
+.service_card {
+    width: 280px;
+    height: 200px;
+    transition: all 0.3s ease;
+    border: 1px solid #a09f9f;
+    border-radius: 8px;
+    background-color: white;
+    cursor: pointer;
+
+    img {
+        width: 65px;
+        height: 65px;
+        transition: all 0.3s ease;
+    }
+
+    &:hover {
+        background-color: $primaryColor;
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+        h5, p {
+            color: white;
+        }
+
+        img {
+            filter: invert(1);
+        }
+    }
+}
